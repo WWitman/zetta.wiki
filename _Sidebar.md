@@ -1,5 +1,6 @@
 * [[Overview]]
 * [[How Drivers Work]]
+* [[Streams]]
 * Reference
   * [[Zetta]]
   * [[Scout]]
@@ -7,6 +8,5 @@
   * [[Apps]]
   * [[Client API]]
   * [[Logging]]
-* [[Streams]]
 * [[Hardware and Software Requirements]]
 * [[Frequently Asked Questions]]
