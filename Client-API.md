@@ -777,3 +777,175 @@ The class for this entity is `"peer"`
   ]
 }
 ```
+
+## Device Metadata URI /servers/:server_name/meta
+
+### Class
+
+The class for this entity is `"metadata"`
+
+### Properties
+
+* `"name"` - Name of the Zetta server resource.
+
+### Entities
+
+A list of sub-Entities describing each device type the server currently knows about. Contains the type, properties of the device type, available streams, and all transitions.
+
+### Links
+
+* A link to the severs metadata.
+  * Rel: `"self"`
+* A link to root of the servers API.
+  * Rel: `"http://rels.zettajs.io/server"`
+* A web socket link to the updating list of metadata.
+  * Rel: `"monitor"`
+
+`GET /servers/localhost/meta`
+
+```json
+{
+  "class": [
+    "metadata"
+  ],
+  "properties": {
+    "name": "localhost"
+  },
+  "entities": [
+    {
+      "class": [
+        "type"
+      ],
+      "rel": [
+        "http://rels.zettajs.io/type",
+        "item"
+      ],
+      "properties": {
+        "type": "led",
+        "properties": [
+          "id",
+          "type",
+          "state"
+        ],
+        "streams": [
+          "state"
+        ],
+        "transitions": [
+          {
+            "name": "turn-on"
+          },
+          {
+            "name": "turn-off"
+          }
+        ]
+      },
+      "links": [
+        {
+          "rel": [
+            "self"
+          ],
+          "href": "http://localhost:1337/servers/localhost/meta/led"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": [
+        "self"
+      ],
+      "href": "http://localhost:1337/servers/localhost/meta"
+    },
+    {
+      "rel": [
+        "http://rels.zettajs.io/server"
+      ],
+      "href": "http://localhost:1337/servers/localhost"
+    },
+    {
+      "rel": [
+        "monitor"
+      ],
+      "href": "ws://localhost:1337/servers/localhost/events?topic=meta"
+    }
+  ]
+}
+```
+
+## Type Metadata URI /servers/:server_name/meta/:type
+
+View metadata on a specific device type.
+
+### Class
+
+The class for this entity is `"type"`
+
+### Properties
+
+* `"type"` - Device type.
+* `"properties"` - List of properties that are set on the device type.
+* `"steams"` - List of streams available.
+* `"transitions"` - List of transitions, contains name and fields with their type.
+
+### Links
+
+* A link to the device type metadata.
+  * Rel: `"self"`
+* A link back the servers metadata.
+  * Rel: `"collection"`
+  * Rel: `"http://rels.zettajs.io/metadata"`
+* A link that will query the server for all devices that have this devvice type.
+  * Rel: `"describe"`
+  * Rel: `"http://rels.zettajs.io/instances"`
+
+`GET /servers/localhost/meta/led`
+
+```json
+{
+  "class": [
+    "type"
+  ],
+  "properties": {
+    "type": "led",
+    "properties": [
+      "id",
+      "type",
+      "state"
+    ],
+    "streams": [
+      "state"
+    ],
+    "transitions": [
+      {
+        "name": "turn-on"
+      },
+      {
+        "name": "turn-off"
+      }
+    ]
+  },
+  "links": [
+    {
+      "rel": [
+        "self"
+      ],
+      "href": "http://localhost:1337/servers/localhost/meta/led"
+    },
+    {
+      "title": "milford1",
+      "rel": [
+        "collection",
+        "http://rels.zettajs.io/metadata"
+      ],
+      "href": "http://localhost:1337/servers/localhost/meta"
+    },
+    {
+      "rel": [
+        "http://rels.zettajs.io/instances",
+        "describes"
+      ],
+      "href": "http://localhost:1337/servers/localhost?ql=where%20type%3D%22led%22"
+    }
+  ]
+}
+```
