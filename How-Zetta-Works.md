@@ -1,14 +1,6 @@
----
-layout: reference
-title: How Zetta Works
-description: 
-author: Brian Mulloy
-difficulty: beginner
-duration: 1 hour
-description: Take a look behind the scenes of the 'Hello World' project to understand more deeply how Zetta works.
----
+# How Zetta Works
 
-> **info**{:.icon} This reference assumes that the reader has completed the [Hello World project](http://www.zettajs.org/projects/2014/10/13/Hello-World.html).
+> This reference assumes that the reader has completed the [Hello World project](http://www.zettajs.org/projects/2014/10/13/Hello-World.html).
 
 
 ## Call the API
@@ -19,7 +11,7 @@ description: Take a look behind the scenes of the 'Hello World' project to under
    curl http://127.0.0.1:1337
    ```
 
-   >**info**{:.icon} To make an HTTP request use `curl` in the command line, a web browser or a REST client (like [Advanced REST Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US)) to see the API results.
+   > To make an HTTP request use `curl` in the command line, a web browser or a REST client (like [Advanced REST Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US)) to see the API results.
 
 2. Confirm the API request returns a response like the data below.
 
@@ -39,7 +31,7 @@ description: Take a look behind the scenes of the 'Hello World' project to under
    ```
    {:.language-json-noln}
 
-   > **info**{:.icon} As we `use` devices in `server.js` they will appear in the web API.
+   > As we `use` devices in `server.js` they will appear in the web API.
 
 # Step #2: Blink the LED
 
@@ -51,7 +43,7 @@ description: Take a look behind the scenes of the 'Hello World' project to under
    npm install zetta-led-mock-driver --save
    ```
 
-   > **info**{:.icon} Zetta driver names follow the pattern `zetta-[device]-[platform]-driver`. The Hello World project uses mock devices so `mock` is considered to be the platform.
+   > Zetta driver names follow the pattern `zetta-[device]-[platform]-driver`. The Hello World project uses mock devices so `mock` is considered to be the platform.
 
 1. In the `server.js` file, write code to `require` and `use` the mock `LED`.
 
@@ -92,7 +84,6 @@ description: Take a look behind the scenes of the 'Hello World' project to under
    ```bash
    {timestamp} [scout] Device (led) {id} was discovered
    ```
-   {:.language-bash-noln}
 
 ## Blink the LED from the PC
 
@@ -101,7 +92,7 @@ description: Take a look behind the scenes of the 'Hello World' project to under
 
 1. Ensure the **LED** is listed.
 
-   ![Zetta Browser with LED](http://www.zettajs.org/images/projects/hello_world/browser_led_off.png){:.zoom}
+   ![Zetta Browser with LED](http://www.zettajs.org/images/projects/hello_world/browser_led_off.png)
 
 1. Click the `turn-on` button and ensure the LED state changed from `off` to `on`.
 
@@ -147,9 +138,9 @@ At this point, the LED API is only available locally. Let's make the LED API ava
    {timestamp} [peer-client] WebSocket to peer established (ws://hello-zetta.herokuapp.com/peers/FirstName-LastName)
    {timestamp} [peer-client] Peer connection established (ws://hello-zetta.herokuapp.com/peers/FirstName-LastName)
    ```
-   {:.language-bash-noln}
 
-   > **info**{:.icon} By `link`ing the Zetta server on the PC to a Zetta server running in the cloud, you can access devices via a web API from anywhere in the world.
+
+   > By `link`ing the Zetta server on the PC to a Zetta server running in the cloud, you can access devices via a web API from anywhere in the world.
 
 ## Blink the LED from the Cloud
 
@@ -157,13 +148,13 @@ At this point, the LED API is only available locally. Let's make the LED API ava
 
    [http://browser.zettajs.io/#/overview?url=http:%2F%2Fhello-zetta.herokuapp.com](http://browser.zettajs.io/#/overview?url=http:%2F%2Fhello-zetta.herokuapp.com)
 
-   > **info**{:.icon} Notice that you are now accessing the LED on your laptop from a **cloud server** on Heroku.
+   > Notice that you are now accessing the LED on your laptop from a **cloud server** on Heroku.
 
 1. Ensure the **LED** is listed.
 
 1. Click the `turn-on` button for the LED and ensure the LED state changed in the Zetta Browser visualization.
 
-> **world**{:.icon} Now anyone in the world can control the mock LED on the PC. Try it. Copy the cloud URL and send it to friends so they can control the LED from afar: [http://browser.zettajs.io/#/overview?url=http:%2F%2Fhello-zetta.herokuapp.com](http://browser.zettajs.io/#/overview?url=http:%2F%2Fhello-zetta.herokuapp.com).
+> Now anyone in the world can control the mock LED on the PC. Try it. Copy the cloud URL and send it to friends so they can control the LED from afar: [http://browser.zettajs.io/#/overview?url=http:%2F%2Fhello-zetta.herokuapp.com](http://browser.zettajs.io/#/overview?url=http:%2F%2Fhello-zetta.herokuapp.com).
 
 # Step #4: Sense Light with Photocell
 
@@ -214,11 +205,10 @@ At this point, the LED API is only available locally. Let's make the LED API ava
    ```bash
    {timestamp} [scout] Device (photocell) {id} was discovered
    ```
-   {:.language-bash-noln}
 
 ## Sense Light with Photocell
 
-> **info**{:.icon} Streaming data in Zetta is done via WebSockets.
+> Streaming data in Zetta is done via WebSockets.
 
 ### Zetta Browser
 
