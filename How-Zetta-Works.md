@@ -29,7 +29,6 @@
            "href":"http://127.0.0.1:1337/","type":"application/x-www-form-urlencoded",
            "fields":[{"name":"server","type":"text"},{"name":"ql","type":"text"}]}]}
    ```
-   {:.language-json-noln}
 
    > As we `use` devices in `server.js` they will appear in the web API.
 
