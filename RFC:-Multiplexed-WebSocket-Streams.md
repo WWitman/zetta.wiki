@@ -1,4 +1,4 @@
-# Zetta RFC: Multiplexed WebSocket Streams
+# RFC: Multiplexed WebSocket Streams
 
 ## Introduction
 
