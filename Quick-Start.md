@@ -1,5 +1,7 @@
 
 
+## Introduction
+
 In this topic, we'll:
 
 * create a basic Zetta project, 
@@ -8,7 +10,7 @@ In this topic, we'll:
 
 It's the Zetta version of "Hello, World!". Later, we'll build out our basic Zetta project with more functionality. 
 
-### Install Node.js and npm
+## Install Node.js and npm
 
 You need to have Node.js and NPM (Node Package Manager) installed on your system. If you do not have this software, follow these steps:
 
@@ -16,7 +18,7 @@ Go to the Node.js download site and follow the installation instructions for you
 
 Verify that the node and npm commands are in your path. For example, the `-v` flag prints the current software version: 
 
-```
+```bash
   node -v
     <version number>
       
@@ -157,7 +159,7 @@ The Zetta API conforms to the Siren hypermedia specification. We'll discuss this
 
 ## Follow the /servers link
 
-If you follow the /servers link (in the links part of the JSON), it returns the API for the "Hello World" server. That is, it's the API for whatever entities and actions are attached to the named server. This is the link an app developer would follow to discover what this instance of Zetta can do. Try hitting this link:
+If you follow the `/servers` link (in the links part of the JSON), it returns the API for the "Hello World" server. That is, it's the API for whatever entities and actions are attached to the named server. This is the link an app developer would follow to discover what this instance of Zetta can do. Try hitting this link:
 
 
 `http://localhost:1337/servers/Hello%20Zetta`
