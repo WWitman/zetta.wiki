@@ -14,12 +14,12 @@ util.inherits(DeviceScout, Scout);
 ```
 
 
-##### Method: Scout#init(func)
+##### Method: Scout#init(next)
 
-* `func` Function
+* `next` Function
 
 This method should be implemented by you. This allows you to initialize any resources like bluetooth access, serial ports, or
-vendor modules needed to look for devices. The argument `func` is provided, and must be called after scouting has started.
+vendor modules needed to look for devices. The argument `next` is provided, and must be called after scouting has started. This notifies Zetta that the scouting process is done, and can move on to another scout if needed.
 
 ```js
 
