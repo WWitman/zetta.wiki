@@ -292,6 +292,7 @@ In this part, we walked through the steps for wiring up a mock device that switc
 The mock device we just wired up shows you most of what you need to know to code Zetta devices. The basic pattern will be the same no matter what kind of device you wish to control. It helps if the device you want to control happens to have a Node.js API that you can write to. This is the case with BeagleBoard devices, like the BeagleBone Black. 
 
 ![alt text](./images/bb.png)
+![](https://github.com/WWitman/zetta/wiki/images/bb.png)
 
 BeagleBoard has a Node.js module called BoneScript that you can install and use directly in your Zetta device code. BoneScript is a JavaScript API that interacts with the BeagleBone platform. Let's take a look at a basic implementation. 
 
