@@ -1,4 +1,4 @@
-
+# 
 
 In this topic, we'll create a basic Zetta project, start the Zetta server, and call the Zetta device API. It's the Zetta version of "Hello, World!". Later, we'll build out our basic Zetta project with more functionality. 
 
