@@ -84,7 +84,7 @@ You now have the most basic Zetta server hub possible! Let's test it.
 
 In the `hello-link` directory, enter this command: 
 
-    `node server.js`
+`node server.js`
 
 You'll see output like the following, indicating that the server is running:
 
@@ -102,7 +102,7 @@ Now that the server is running, let's hit it's root URL in a browser. The server
 
 In a separate terminal window, enter the following cURL command. If you don't have cURL installed, it's a good idea to obtain it. Or, you can use a REST client like Postman or Advanced REST Client to call the API.
 
-    `curl http://127.0.0.1:1337`
+`curl http://127.0.0.1:1337`
 
 The server returns a JSON object for the root class of the API:
 The Zetta API conforms to the Siren hypermedia specification. We'll discuss this API in more detail in the topic "Understanding the Zetta REST API".
@@ -160,7 +160,7 @@ The Zetta API conforms to the Siren hypermedia specification. We'll discuss this
 If you follow the /servers link (in the links part of the JSON), it returns the API for the "Hello World" server. That is, it's the API for whatever entities and actions are attached to the named server. This is the link an app developer would follow to discover what this instance of Zetta can do. Try hitting this link:
 
 
-    `http://localhost:1337/servers/Hello%20Zetta`
+`http://localhost:1337/servers/Hello%20Zetta`
 
 
 At this time, no devices are attached to the server; therefore, the entities array is empty. Note, for now, that the API has a query-devices action. In the next part of the tutorial, we'll see what happen when we add a device driver to the server and then query for it. 
