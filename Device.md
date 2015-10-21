@@ -118,3 +118,11 @@ DeviceDriver.prototype.init = function(config) {
 ##### Method: Device#call(name, [arguments])
 
 This method will call a transition on your state machine.
+
+```
+function foo(led) {
+  //led is an instance of a Zetta.Device
+  //The transition 'turn-on' is called
+  led.call('turn-on');
+}
+```
