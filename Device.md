@@ -115,11 +115,11 @@ DeviceDriver.prototype.init = function(config) {
 }
 ```
 
-##### Method: Device#call(name, [arguments])
+##### Method: Device#call(name, [arguments], [cb])
 
-This method will call a transition on your state machine.
+This method will call a transition on your state machine. It will take n number of arguments needed to perform the transition, and an optional callback that is executed when the transition completes.
 
-```
+```javascript
 function foo(led) {
   //led is an instance of a Zetta.Device
   //The transition 'turn-on' is called
