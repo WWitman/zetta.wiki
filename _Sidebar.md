@@ -1,23 +1,13 @@
-
-### Getting Started
 * [[Overview]]
-* [[Quick Start]]
-* [[Mock Device]]
-* [[LED Device]]
-
-### Developing with Zetta
-
 * [[How Drivers Work]]
 * [[Streams]]
-
-### Reference
- * [[Zetta]]
- * [[Scout]]
- * [[Device]]
- * [[Apps]]
- * [[Client API]]
- * [[Logging]]
-
-### Appendix
+* [[Multiplexed Websocket Streams]]
+* Reference
+  * [[Zetta]]
+  * [[Scout]]
+  * [[Device]]
+  * [[Apps]]
+  * [[Client API]]
+  * [[Logging]]
 * [[Hardware and Software Requirements]]
 * [[Frequently Asked Questions]]
