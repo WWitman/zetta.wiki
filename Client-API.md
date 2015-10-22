@@ -298,7 +298,8 @@ Example
 ```json
 {
   "class": [
-    "device"
+    "device",
+    "led"
   ],
   "rel": [
     "http://rels.zettajs.io/device"
