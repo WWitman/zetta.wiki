@@ -115,6 +115,112 @@ DeviceDriver.prototype.init = function(config) {
 }
 ```
 
+##### Method: DeviceConfig#remoteFetch(handler)
+
+* `handler` Function
+
+
+By default all properties on the device are returned to the API except properties with a leading underscore and properties with the type functions.
+
+Remote fetch takes a handler that is called when the device properties are returned to the API or Zetta to Zetta protocols. You can use this handler to configure what is sent to the API. `name`, `id` and `type` are automatically appended the object returned. Any properties with a leading underscore will be filtered. For example the following device will only return `blah` and `other` properties to the API along with `name`, `id` and `type`.
+
+```js
+function DeviceDriver() {
+  this.authToken = 'abc123';
+  this.blah = 25;
+}
+
+DeviceDriver.prototype.init = function(config) {
+  config
+    .name('some device')
+    .monitor('blah')
+    .remoteFetch(function() {
+      return {
+        blah: this.blah,
+        other: 'some other property'
+      };
+    });
+}
+
+```
+
+##### Method: DeviceConfig#remoteUpdate(handler)
+
+* `handler` Function
+
+By default when a PUT is made to a device resource on the API zetta updates the device by updating the internal properties to the payload supplied in the request and removing any that did not exist.
+
+Remote update takes a handler function that can be used to alter this functionality. You can manually select which properties can be updated remotely and provide extra validation.
+
+```js
+function DeviceDriver() {
+  this.macAddress = '00-14-22-01-23-45';
+  this.location = 'Kitchen';
+}
+
+DeviceDriver.prototype.init = function(config) {
+  config
+    .name('Light Bulb One')
+    .remoteUpdate(function(properties, cb) {
+      var self = this;
+      // ensure remote update does not change macAddress
+      delete properties['macAddress'];
+
+      // update existing properties
+      Object.keys(properties).forEach(function(key) {
+        self[key] = properties[key];
+      });
+
+      // must manually call save to store in db.
+      this.save(cb);
+    });
+}
+
+```
+
+##### Method: DeviceConfig#remoteDestroy(handler)
+
+* `handler` Function
+
+By default when a DELETE is made to a device resource on the API zetta destroys the device. It will no longer appear in the Zetta HTTP API.
+
+Remote destroy takes a handler function that can be used to alter this functionality. You can manually set whether or not device drivers of this type can be destroyed in the API.
+
+```js
+function DeviceDriver() {
+  this.macAddress = '00-14-22-01-23-45';
+  this.location = 'Kitchen';
+}
+
+DeviceDriver.prototype.init = function(config) {
+  config
+    .name('Light Bulb One')
+    .remoteDestroy(function(err, cb) {
+      if(err) {
+        console.log(err);
+      } else {
+        //can destroy
+        cb(null, true);
+        //cannot destroy
+        cb(null, false);
+      }
+    });
+}
+
+```
+
+##### Method: Device#destroy()
+
+This method will remove a device driver from the Zetta internals. It will no longer show up in the API, or be usable in apps. It will cause the device to emit the `"destroy"` event.
+
+```javascript
+function foo(led) {
+  //led is an instance of a Zetta.Device
+  //This will destroy the device.
+  led.destroy();
+}
+```
+
 ##### Method: Device#call(name, [arguments], [cb])
 
 This method will call a transition on your state machine. It will take n number of arguments needed to perform the transition, and an optional callback that is executed when the transition completes.
