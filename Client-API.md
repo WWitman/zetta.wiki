@@ -59,6 +59,14 @@ Example Response
       "href": "http://127.0.0.1:1337/servers/localhost"
     },
     {
+      "title": "foo",
+      "rel": [
+        "http://rels.zettajs.io/peer",
+        "http://rels.zettajs.io/server"
+      ],
+      "href": "http://127.0.0.1:1337/servers/foo"
+    },
+    {
       "rel": [
         "http://rels.zettajs.io/peer-management"
       ],
