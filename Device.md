@@ -3,7 +3,7 @@
 This is a zetta device modeled in software. With zetta you can create state machines for all of your devices that conditionally allow functionality to be exposed based on the `state` property.
 You should inherit from this class and implement the init function `require('zetta').Driver`.
 
-```
+```javascript
 var util = require('util');
 var Device = require('zetta-device');
 
@@ -23,7 +23,7 @@ This is the current state of your device modeled in software.
 
 This method should be implemented by you. The argument `config` is a configuration object that will allow you to setup your state machine, name your object, and give it a type.
 
-```
+```javascript
 DeviceDriver.prototype.init = function(config) {
   config
     .type('device')
@@ -41,7 +41,7 @@ DeviceDriver.prototype.init = function(config) {
 The `when` method on device config allows you to set what transitions are available in a particular state. The first argument of state should be a valid
 state for the object, and the second takes an options object with a property called `allow` where you can define the available transitions for the state.
 
-```
+```javascript
 DeviceDriver.prototype.init = function(config) {
   config
     .when('on', {allow: ['off']})
@@ -59,7 +59,7 @@ This method will conditionally set available transitions for your state machine 
 This method allows you to map transitions to functions. Whenever a transition is called on a state machine the corresponding function will be executed. The
 `options` array is where inputs to the transition are defined.
 
-```
+```javascript
 DeviceDriver.prototype.init = function(config) {
   config
     .map('on', this.turnOn);
@@ -84,7 +84,7 @@ DeviceDriver.prototype.strobe = function(amount, cb ){
 `stream` will allow for setting up streaming data out of zetta. The first argument `name` is to identify the stream, the second argument `func` is a callback function
 that is executed to provide a user with a stream. The third argument `options` will allow a user to define the type of stream to be created `object` or `binary`
 
-```
+```javascript
 DeviceDriver.prototype.init = function(config) {
   config
     .stream('value', this.streamValue);
@@ -104,7 +104,7 @@ DeviceDriver.prototype.streamValue = function(stream) {
 
 Stream a property from your device instance out of zetta. Zetta will monitor the property for changes, and if they occur will publish an event down the stream.
 
-```
+```javascript
 function DeviceDriver() {
   this.blah = 0;
 }
@@ -115,6 +115,120 @@ DeviceDriver.prototype.init = function(config) {
 }
 ```
 
-##### Method: Device#call(name, [arguments])
+##### Method: DeviceConfig#remoteFetch(handler)
 
-This method will call a transition on your state machine.
+* `handler` Function
+
+
+By default all properties on the device are returned to the API except properties with a leading underscore and properties with the type functions.
+
+Remote fetch takes a handler that is called when the device properties are returned to the API or Zetta to Zetta protocols. You can use this handler to configure what is sent to the API. `name`, `id` and `type` are automatically appended the object returned. Any properties with a leading underscore will be filtered. For example the following device will only return `blah` and `other` properties to the API along with `name`, `id` and `type`.
+
+```js
+function DeviceDriver() {
+  this.authToken = 'abc123';
+  this.blah = 25;
+}
+
+DeviceDriver.prototype.init = function(config) {
+  config
+    .name('some device')
+    .monitor('blah')
+    .remoteFetch(function() {
+      return {
+        blah: this.blah,
+        other: 'some other property'
+      };
+    });
+}
+
+```
+
+##### Method: DeviceConfig#remoteUpdate(handler)
+
+* `handler` Function
+
+By default when a PUT is made to a device resource on the API zetta updates the device by updating the internal properties to the payload supplied in the request and removing any that did not exist.
+
+Remote update takes a handler function that can be used to alter this functionality. You can manually select which properties can be updated remotely and provide extra validation.
+
+```js
+function DeviceDriver() {
+  this.macAddress = '00-14-22-01-23-45';
+  this.location = 'Kitchen';
+}
+
+DeviceDriver.prototype.init = function(config) {
+  config
+    .name('Light Bulb One')
+    .remoteUpdate(function(properties, cb) {
+      var self = this;
+      // ensure remote update does not change macAddress
+      delete properties['macAddress'];
+
+      // update existing properties
+      Object.keys(properties).forEach(function(key) {
+        self[key] = properties[key];
+      });
+
+      // must manually call save to store in db.
+      this.save(cb);
+    });
+}
+
+```
+
+##### Method: DeviceConfig#remoteDestroy(handler)
+
+* `handler` Function
+
+By default when a DELETE is made to a device resource on the API zetta destroys the device. It will no longer appear in the Zetta HTTP API.
+
+Remote destroy takes a handler function that can be used to alter this functionality. You can manually set whether or not device drivers of this type can be destroyed in the API.
+
+```js
+function DeviceDriver() {
+  this.macAddress = '00-14-22-01-23-45';
+  this.location = 'Kitchen';
+}
+
+DeviceDriver.prototype.init = function(config) {
+  config
+    .name('Light Bulb One')
+    .remoteDestroy(function(err, cb) {
+      if(err) {
+        console.log(err);
+      } else {
+        //can destroy
+        cb(null, true);
+        //cannot destroy
+        cb(null, false);
+      }
+    });
+}
+
+```
+
+##### Method: Device#destroy()
+
+This method will remove a device driver from the Zetta internals. It will no longer show up in the API, or be usable in apps. It will cause the device to emit the `"destroy"` event.
+
+```javascript
+function foo(led) {
+  //led is an instance of a Zetta.Device
+  //This will destroy the device.
+  led.destroy();
+}
+```
+
+##### Method: Device#call(name, [arguments], [cb])
+
+This method will call a transition on your state machine. It will take n number of arguments needed to perform the transition, and an optional callback that is executed when the transition completes.
+
+```javascript
+function foo(led) {
+  //led is an instance of a Zetta.Device
+  //The transition 'turn-on' is called
+  led.call('turn-on');
+}
+```

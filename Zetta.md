@@ -63,18 +63,18 @@ zetta()
 
 ```
 
-##### Method: load(app)
+##### Method: use(app)
 
-* `app` Function
+* `app` Function - signature `function(server){}`
 
-Load a zetta app from another module.
+Load a zetta app from another module. An app can be a coordination between devices, or a server extension. 
 
 ```js
 var zetta = require('zetta');
 var myApp = require('./myapp.js');
 
 zetta()
-  .load(myApp);
+  .use(myApp);
 ```
 
 ##### Method: link(host)
