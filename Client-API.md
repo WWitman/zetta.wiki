@@ -730,7 +730,19 @@ The class for this entity is `"peer"`
 
 ### Actions
 
+if the `"direction"` property of the entity is `"initiator"`:
+
 * `"reconnect"` - Re-initialize Z2Z connection between two Zetta instances.
+  * Parameters
+    * Name: url
+      * Optional? No
+      * Type: url
+      * Description: The URL for the Zetta instance to reinitialize a Z2Z connection with.
+
+if the `"direction"` property of the entity is `"acceptor"`:
+
+* `"disconnect"` - Delete Z2Z connection between two Zetta instances.
+* `"update"` - Change connection between two Z2Z instances.
   * Parameters
     * Name: url
       * Optional? No
