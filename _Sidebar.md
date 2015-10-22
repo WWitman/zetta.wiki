@@ -1,6 +1,7 @@
 * [[Overview]]
 * [[How Drivers Work]]
 * [[Streams]]
+* [[Multiplexed Websocket Streams]]
 * Reference
   * [[Zetta]]
   * [[Scout]]
