@@ -3,9 +3,10 @@
 | Need help? Visit the [Zetta Discuss List](https://groups.google.com/forum/#!forum/zetta-discuss) ! |
   :-----------------------------------------------------------------------------------:
 
+[Wiki home](Home)
+
 ### About Zetta
 
-* [Wiki home](Home)
 * [Overview](Overview)
 * [Hardware and software requirements](Hardware-and-Software-Requirements)
 * [Frequently Asked Questions](Frequently-Asked-Questions)
