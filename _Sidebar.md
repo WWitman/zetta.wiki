@@ -1,6 +1,9 @@
 
 
-#### About Zetta
+### About Zetta
+
+| Need help? Visit the [Zetta Discuss List](https://groups.google.com/forum/#!forum/zetta-discuss) ! |
+  :-----------------------------------------------------------------------------------:
 
 * [[Overview]]
 * [[Hardware and Software Requirements]]
@@ -18,8 +21,8 @@
 
 ### Using streams
 
-* [[Using streams](Streams)
-* [[Using multiplexed WebSocket streams](Multiplexed-Websocket-Streams)
+* [Using streams](Streams)
+* [Using multiplexed WebSocket streams](Multiplexed-Websocket-Streams)
 
 ###Reference
   * [[Zetta]]
