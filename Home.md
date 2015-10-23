@@ -9,28 +9,28 @@ Welcome to the exciting world of Zetta, an open source platform for the Internet
 
 ## Contents
 
-### About Zetta
+#### About Zetta
 
 * [[Overview]]
 * [[Hardware and Software Requirements]]
 * [[Frequently Asked Questions]]
 
-### Tutorials
+#### Tutorials
 * [Quick start](Quick-Start)
 * [Configure a simple device](Mock-Device)
 * [Build a mock LED device](LED-Device)
 * [Use the browser client](Browser-Client)
 
-### Understanding devices
+#### Understanding devices
 
 * [Anatomy of a device](How-Drivers-Work)
 
-### Using streams
+#### Using streams
 
 * [Using streams](Streams)
 * [Using multiplexed WebSocket streams](Multiplexed-Websocket-Streams)
 
-###Reference
+#### Reference
   * [[Zetta]]
   * [[Scout]]
   * [[Device]]
@@ -38,7 +38,7 @@ Welcome to the exciting world of Zetta, an open source platform for the Internet
   * [[Client API]]
   * [[Logging]]
 
-###Projects you can build
+####Projects you can build
     
   * [Car speed tracker system](http://www.zettajs.org/projects/2015/02/03/Car-Speed-Tracker-System.html)
   * [Home security system on Edison](http://www.zettajs.org/projects/2014/09/18/IoT-Security-System-Edison.html)
