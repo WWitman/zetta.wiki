@@ -22,7 +22,7 @@ To make things easy, we'll deploy an existing Zetta server that resides on GitHu
 
 6. In a browser (or in a REST client like Postman), hit this URL:
 
-   `https://<your-app-name>.herokuapp.com`
+   `https://<your-heroku-app-name>.herokuapp.com`
 
 You'll get back a standard Zetta server response, like this:
 
