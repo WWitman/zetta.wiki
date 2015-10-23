@@ -9,6 +9,7 @@
 ### Getting started tutorials
 * [[Quick Start]]
 * [Add a mock device](Mock-Device)
+* [Use the browser client](Browser-Client)
 * [Code an LED device](LED-Device)
 * [[How Drivers Work]]
 
