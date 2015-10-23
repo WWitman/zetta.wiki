@@ -17,9 +17,10 @@
 * [Build a mock LED device](LED-Device)
 * [Use the browser client](Browser-Client)
 
-### Understanding devices
+### Understanding Zetta
 
 * [Anatomy of a device](How-Drivers-Work)
+* [Linking servers](Linking-Servers)
 
 ### Using streams
 
