@@ -9,7 +9,7 @@
 ### Getting started tutorials
 * [[Quick Start]]
 * [Add a mock device](Mock-Device)
-* [Add an LED device](LED-Device)
+* [Code an LED device](LED-Device)
 * [[How Drivers Work]]
 
 ### Using streams
