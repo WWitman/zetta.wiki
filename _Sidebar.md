@@ -5,9 +5,10 @@
 
 ### About Zetta
 
-* [[Overview]]
-* [[Hardware and Software Requirements]]
-* [[Frequently Asked Questions]]
+* [Wiki home](Home)
+* [Overview](Overview)
+* [Hardware and software requirements](Hardware-and-Software-Requirements)
+* [Frequently Asked Questions](Frequently-Asked-Questions)
 
 ### Tutorials
 * [Quick start](Quick-Start)
