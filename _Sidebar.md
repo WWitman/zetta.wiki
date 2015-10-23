@@ -1,9 +1,9 @@
 
 
-### About Zetta
-
 | Need help? Visit the [Zetta Discuss List](https://groups.google.com/forum/#!forum/zetta-discuss) ! |
   :-----------------------------------------------------------------------------------:
+
+### About Zetta
 
 * [[Overview]]
 * [[Hardware and Software Requirements]]
