@@ -1,12 +1,12 @@
 ## Linking Zetta servers
 
-Zetta servers allow for establishing a secure tunneled link between two servers. This connection takes care of network configurations, and firewalls that make cloud connected IoT solutions difficult to maintain.
+Zetta servers allow for establishing a secure tunneled link between two servers. This connection takes care of network configurations, and firewalls that make Cloud connected IoT solutions difficult to maintain.
 
 Zetta then exposes an API at the Cloud endpoint for developers to consume.
 
 ![Zetta Deployment](http://www.zettajs.org/images/zetta-deployment.png)
 
-In this topic, we'll show you how to link a locally running Zetta server to a server instance deployed in the Cloud. Zetta then exposes an API at the Cloud endpoint that developers can consume. It's very cool and very easy to do!
+In this topic, we'll show you how to link a locally running Zetta server to a server instance deployed in the Cloud. Zetta then exposes an API at the Cloud endpoint that developers can consume. It's very cool and very simple to do!
 
 ## Deploy Zetta to Heroku
 
