@@ -23,7 +23,8 @@ We assume you have completed the [Mock device tutorial](./Mock-Device) and can r
 
 2. Ensure the LED is listed, as shown in this screenshot:
 
-   ![Zetta Browser with LED](/images/projects/hello_world/browser_led_off.png)
+   ![Zetta Browser with LED](http://www.zettajs.org/images/projects/hello_world/browser_led_off.png)
+   
 
 4. Click the `turn-on` button and ensure the LED state changed from `off` to `on`.
 
