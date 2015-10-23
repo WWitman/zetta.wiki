@@ -8,6 +8,8 @@ Zetta is an API-first platform for the Internet of Things. This is a general ove
     + [Scouts](#scouts)
     + [Apps](#apps)
     + [Server Extensions](#extensions)
+* [Linking](#linking)
+* [Apps](#apps)
 * [Zetta Deployment](#deployment)
 * [Zetta API](#where)
 
@@ -40,7 +42,7 @@ The registry is a persistence layer for Zetta. It's a small database that lives 
 
 Zetta servers allow for establishing a secure tunneled link between two servers. This connection takes care of network configurations, and firewalls that make cloud connected IoT solutions difficult to maintain. 
 
-### <a name='apps'></a>Apps
+## <a name='apps'></a>Apps
 
 Apps are interactions between devices written in JavaScript. Zetta allows developers to create local interactions based on sensor streams, or changes in devices. These apps will function regardless of inter-Zetta connectivity, and allow for quick response times to certain events in the system.
 
