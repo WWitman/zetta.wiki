@@ -1,4 +1,3 @@
-## Zetta Documentation Wiki
 
 ![Zetta logo](http://www.zettajs.org/images/logos/zetta-logo.png)
 
