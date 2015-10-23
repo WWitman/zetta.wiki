@@ -6,7 +6,7 @@ In this topic, we'll show you how to link a locally running Zetta server to a se
 
 ## Deploy Zetta to Heroku
 
-To make things easy, we'll deploy an existing Zetta server that resides on GitHub. The README for this GitHub repo includes the [Deploy to Heroku button](https://devcenter.heroku.com/articles/heroku-button). 
+To make things easy, we'll deploy an existing Zetta server that resides on GitHub to the [Heroku](https://heroku.com) platform. The README for this GitHub repo includes the [Deploy to Heroku button](https://devcenter.heroku.com/articles/heroku-button), which does all the work for you. 
 
 >Note: To do these steps, you'll need to have an Heroku account.   
 
@@ -16,13 +16,13 @@ To make things easy, we'll deploy an existing Zetta server that resides on GitHu
 
 3. You'll be asked to log in to your Heroku account, or register for a free account. 
 
-4. In the deployment form, enter an app name (if you don't, the system will pick one for you). 
+4. In the deployment form, enter an app name (if you don't, the system will pick a random one for you). 
 
 5. Click **Deploy for Free**. 
 
 6. In a browser (or in a REST client like Postman), hit this URL:
 
-   `https://<your-app-name>.herokuapp.com
+   `https://<your-app-name>.herokuapp.com`
 
 You'll get back a standard Zetta server response, like this:
 
@@ -36,27 +36,27 @@ You'll get back a standard Zetta server response, like this:
             "rel": [
                 "self"
             ],
-            "href": "https://intense-meadow-6693.herokuapp.com/"
+            "href": "https://zetta-test-1234.herokuapp.com/"
         },
         {
             "title": "cloud",
             "rel": [
                 "http://rels.zettajs.io/server"
             ],
-            "href": "https://intense-meadow-6693.herokuapp.com/servers/cloud"
+            "href": "https://zetta-test-1234.herokuapp.com/servers/cloud"
         },
         {
             "rel": [
                 "http://rels.zettajs.io/peer-management"
             ],
-            "href": "https://intense-meadow-6693.herokuapp.com/peer-management"
+            "href": "https://zetta-test-1234.herokuapp.com/peer-management"
         }
     ],
     "actions": [
         {
             "name": "query-devices",
             "method": "GET",
-            "href": "https://intense-meadow-6693.herokuapp.com/",
+            "href": "https://zetta-test-1234.herokuapp.com/",
             "type": "application/x-www-form-urlencoded",
             "fields": [
                 {
@@ -75,15 +75,17 @@ You'll get back a standard Zetta server response, like this:
 
 ## Linking to the Cloud server
 
-Here is where things get interesting. You can link a locally running (hub) server to this cloud instance. By doing this, you can access the local hub from the Cloud. 
+Here is where things get interesting. You can link another Zetta server to this Cloud instance. For example, if you have a locally running Zetta hub, and link it to a Cloud server, you can access the local hub from anywhere!
 
-1. The first thing you'll need is a locally running Zetta hub. For simplicity, we recommend that you implement the [Mock Device tutorial](Mock-Device) example, get it running, and make sure it's working correctly. 
+In the rest of this example, we'll use Links to control the Mock LED project from the Zetta instance running on Heroku. 
+
+1. The first thing you'll need is a locally running Zetta hub. For simplicity, we recommend that you implement and use the [Mock Device tutorial](Mock-Device) project, get it running, and make sure it's working correctly. 
 
 2. cd to the root directory of the project, which we called `hello-zetta`. 
 
 3. In an editor, open the `index.js` file. 
 
-4. Add the `link()` function to the hub server, like this, where `zetta-test-1234` is the name of the app -- yours will be different. 
+4. Add the `link()` function to the hub server, like this, where `zetta-test-1234` is the name of the Heroku app -- yours will be different. 
 
     `link('https://zetta-test-1234.herokuapp.com/')`
 
@@ -112,11 +114,13 @@ Here is where things get interesting. You can link a locally running (hub) serve
     Oct-23-2015 15:44:28 [peer-client] Peer connection established (wss://zetta-test-1234.herokuapp.com/peers/Device Tutorial)
     ```
 
-6. Now, point the Zetta browser app to the server running on Heroku. In your browser, enter this URL, and substitute the name of your Heroku app for `zetta-test-1234`. 
+6. Now, point the Zetta browser client app to the server running on Heroku. In your browser, simply enter this URL, and substitute the name of your Heroku app for `zetta-test-1234`. 
 
      `http://browser.zettajs.io/#/overview?url=https://zetta-test-1234.herokuapp.com`
 
 7. Toggle the **turn-on**/**turn-off** button.
+
+   ![Zetta Browser with LED](http://www.zettajs.org/images/projects/hello_world/browser_led_off.png)
 
 8. Notice that the browser shows the state transition very nicely. And, if you look at your local server stdout, you'll see output indicating each state change:
 
