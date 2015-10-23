@@ -2,6 +2,8 @@
 
 Zetta is an API-first platform for the Internet of Things. This is a general overview of core concepts Zetta developers need to know.
 
+![Zetta logo](http://www.zettajs.org/images/logos/zetta-logo.png)
+
 - [Architecture overview](#arch)
     + [Zetta Server](#server)
     + [Drivers](#drivers)
