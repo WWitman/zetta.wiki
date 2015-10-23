@@ -1,8 +1,10 @@
 ## Introduction
 
-In this topic we build upon the Quick Start project by adding a mock device driver to the Zetta hub. The mock driver models a simple state machine, designed to turn a mock LED on and off. 
+In this tutorial we build upon the Quick Start project by adding a mock device driver to the Zetta hub. The mock driver models a simple state machine, designed to turn a mock LED on and off, as the following state machine notation shows:
 
 ![LED State Machine](http://www.zettajs.org/images/projects/security_system/state_machine.png)
+
+According to the diagram when our LED is `off` it can only transition to the `on` state, and conversely when the state is `on` it can only transition to `off`.
 
 To keep things simple, we've written this sample device driver for you and made it available to download. In this tutorial, we'll install this sample driver and add it to the Zetta server code.
 
@@ -168,7 +170,7 @@ Now, let's follow the URL to the device itself. It looks something like this:
 http://127.0.0.1:1337/servers/Hello%20Zetta/devices/a3bbdd2d-67fe-4fad-97b2-3851f18aae7e
 ```
 
-Here we can discover what actions the actual device is capable of performing. This device has an "transition" action that lets you change its state. Because the current state, as we saw previously, is `off`, the available action is `turn-on`.
+Here we can discover what actions the actual device is capable of performing. This device has a "transition" action that lets you change its state. Because the current state, as we saw previously, is `off`, the available action is `turn-on`.
 
 ```json
 {
@@ -271,7 +273,7 @@ The POST request to turn on the light looks something like this (you'll need to 
 
 >Tip: To produce nicely formatted JSON from cURL, you can pipe the cURL response to this Python command to pretty-format the response: python -m json.tool. For example:
 
-`curl -i -X POST http://127.0.0.1:1337/servers/Hello%20Zetta/devices/e6f5b480-e96e-4fdc-8718-91aeb0234c99 -d ‘action=turn-on | python -m json.tool’`
+`curl -i -X POST http://127.0.0.1:1337/servers/Hello%20Zetta/devices/e6f5b480-e96e-4fdc-8718-91aeb0234c99 -d ‘action=turn-on | python -m json.tool`
 
 In the response, you can see that the state has been changed from `off` to `on`. Furthermore, the available action is changed to `turn-off`. To turn the light off again, follow the same pattern by POSTing to the transition URL.
 

@@ -1,17 +1,19 @@
 
 
-### Getting started
+#### About Zetta
+
 * [[Overview]]
-* [[Quick Start]]
 * [[Hardware and Software Requirements]]
 * [[Frequently Asked Questions]]
 
-### Tutorials
+### Getting started tutorials
+* [[Quick Start]]
 * [Add a mock device](Mock-Device)
 * [Add an LED device](LED-Device)
-
-### How to
 * [[How Drivers Work]]
+
+### Using streams
+
 * [[Streams]]
 * [[Multiplexed Websocket Streams]]
 

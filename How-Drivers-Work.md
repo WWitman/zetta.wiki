@@ -1,12 +1,8 @@
-## Writing The Driver
+## Introduction
 
-Let's create our state machine for use in Zetta. When drawn out with state machine notation, our LED should look a little like this:
+In this tutorial, we'll create a simple Zetta device to blink an LED on and off. Unlike the [previous tutorial](./Mock-Device) of a mock device, this time we'll create a driver for a Beaglebone Black device. The main difference is that in this tutorial, we'll use the Node.js `bonescript` library to interface with the Beaglebone device. 
 
-![LED State Machine](http://www.zettajs.org/images/projects/security_system/state_machine.png){:.zoom}
-
-According to the diagram when our LED is `off` it can only transition to the `on` state, and conversely when the state is `on` it can only transition to `off`.
-
-Our driver will have 4 major parts, all dictated by Zetta:
+The driver has 4 major parts, all dictated by Zetta:
 
   * Dependencies
   * The constructor function
