@@ -1,14 +1,14 @@
 
 
 ### Getting started
-* [[Quick Start]]
 * [[Overview]]
+* [[Quick Start]]
 * [[Hardware and Software Requirements]]
 * [[Frequently Asked Questions]]
 
 ### Tutorials
-* [Build a mock device](Mock-Device.md)
-* [Build an LED Device](LED-Device.md)
+* [Add a mock device](Mock-Device.md)
+* [Add an LED device](LED-Device.md)
 
 ### How to
 * [[How Drivers Work]]

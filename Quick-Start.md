@@ -2,34 +2,35 @@
 
 ## Introduction
 
-In this topic, we'll:
+In this topic, we will build the Zetta version of "Hello, World!". When you finish, you will know how to:
 
-* create a basic Zetta project, 
-* start the Zetta server, and 
-* call the Zetta device API. 
+* Create a basic Zetta project 
+* Start the Zetta server
+* Call the Zetta device API
 
-It's the Zetta version of "Hello, World!". Later, we'll build out our basic Zetta project with more functionality. 
+In later tutorials, we'll build out this basic Zetta project with more functionality. 
+
 
 ## Install Node.js and npm
 
 You need to have Node.js and NPM (Node Package Manager) installed on your system. If you do not have this software, follow these steps:
 
-Go to the Node.js download site and follow the installation instructions for your system. The download installs both Node.js and npm.
+Go to the [Node.js download site](https://nodejs.org/en/download/) and follow the installation instructions for your system. The download installs both Node.js and NPM.
 
-Verify that the node and npm commands are in your path. For example, the `-v` flag prints the current software version: 
+Verify that the `node` and `npm` commands are in your path:
 
 ```bash
   node -v
-    <version number>
+    <installed version number>
       
   npm -v
-    <version number>
+    <installed version number>
 ```
 
 
 ## Create a Zetta project
 
-1. Create a new directory called hello-link.
+1. Create a new directory called `hello-zetta`.
 
 2. cd to the directory.
 
@@ -37,22 +38,22 @@ Verify that the node and npm commands are in your path. For example, the `-v` fl
 
     `npm init`
 
-4. Hit return several times to accept all the defaults.
+4. Hit return several times to accept all the defaults. This step creates a `package.json` file, which contains meta information about the project and its dependencies. 
 
-5. Install the zetta Node.js module.  
+5. Install the `zetta` Node.js module. The `--save` option adds `zetta` to the `package.json` dependencies list. 
 
     `npm install zetta --save`
 
 
-You now have a bare-bones Zetta project containing a node_modules directory and a package.json file. Next, we'll configure the Zetta server.
+You now have a bare-bones Zetta project containing a `node_modules` directory and a `package.json` file. Next, we'll configure the Zetta server.
 
 ## Configure the Zetta server
 
-Zetta is installed with an HTTP server that you can run locally as a Zetta hub or deploy to the Cloud. Hub servers and Cloud servers can be linked, providing world-wide internet access to devices configured with Zetta. For now, we'll set up a simple server file and run it locally. 
+Zetta includes an HTTP server that you can run locally as a Zetta hub or deploy to the Cloud. Hub servers and Cloud servers can be linked, providing world-wide Internet access to devices configured with Zetta. For now, we'll set up a simple server and run it locally.
 
-1. Be sure you're in the hello-link directory.
+1. Be sure you're in the `hello-zetta` directory.
 
-2. In a text editor, create a new file called server.js, and copy this code into it:
+2. In a text editor, create a new file called `index.js`, and copy this code into it:
 
   ```js
   var zetta = require('zetta');
@@ -65,13 +66,13 @@ Zetta is installed with an HTTP server that you can run locally as a Zetta hub o
   ```
 
 
-3. Replace `'FirstName LastName'` with `'Hello Zetta'`. This string is the name of the server, and you can call it whatever you wish. 
+3. In your editor, replace `'FirstName LastName'` with `'Hello Zetta'`. 
 
   ```js
   var zetta = require('zetta');
 
   zetta()
-    .name('Hello, Zetta!')
+    .name('Hello Zetta')
     .listen(1337, function(){
        console.log('Zetta is running at http://127.0.0.1:1337');
   });
@@ -80,15 +81,15 @@ Zetta is installed with an HTTP server that you can run locally as a Zetta hub o
 
 4. Save the file.
 
-You now have the most basic Zetta server hub possible! Let's test it.
+You now have pretty much the most basic Zetta server hub possible! Let's test it.
 
 ## Start the server
 
-In the `hello-link` directory, enter this command: 
+In the `hello-zetta` directory, enter this command: 
 
-`node server.js`
+`node index.js`
 
-You'll see output like the following, indicating that the server is running:
+You'll see output like the following, indicating that the server is running. Note that the server name appears in the output.
 
 ```
 Aug-26-2015 09:05:53 [server] Server (Hello Zetta) Hello Zetta listening on http://127.0.0.1:1337
@@ -98,16 +99,21 @@ Zetta is running at http://127.0.0.1:1337
 
 ## Call the Zetta API
 
-Now that the server is running, let's hit it's root URL in a browser. The server responds with a JSON object that describes the current state of the Zetta API: its links and the actions that it can perform. The primary consumers of Zetta APIs are IoT app developers, the folks who build web and mobile apps. At this point, our API doesn't do much, but as we start adding devices to the server, it will expand to support those devices. 
+We need to call the server's root URL, which is:
 
-**Key point:** The Zetta API is a built-in, out-of-the-box feature of Zetta. It automatically generates APIs for devices that you add. These APIs can be deployed in the Cloud allowing any authorized user to interact with the devices from anywhere in the world. 
+`http://127.0.0.1:1337`
 
-In a separate terminal window, enter the following cURL command. If you don't have cURL installed, it's a good idea to obtain it. Or, you can use a REST client like Postman or Advanced REST Client to call the API.
+If you have cURL installed, you can do this:
 
 `curl http://127.0.0.1:1337`
 
-The server returns a JSON object for the root class of the API:
-The Zetta API conforms to the Siren hypermedia specification. We'll discuss this API in more detail in the topic "Understanding the Zetta REST API".
+Or, you can use a REST client like Postman or Advanced REST Client to call the URL. It's a good idea to obtain and begin working with these tools if you intend to develop Zetta applications. 
+
+>Tip: If you use Chrome, you can install a plugin called JSONView, which formats JSON responses nicely. 
+
+The server returns a JSON object that describes the root class of the API. Basically, this response describes the current state of the Zetta API and links to resources provided by the API (we'll explore links in the next section). 
+
+At this point, our API doesn't do much, but as we start adding devices to the server, the API will expand to support those devices. 
 
 ```json
 {
@@ -157,15 +163,19 @@ The Zetta API conforms to the Siren hypermedia specification. We'll discuss this
 ```
 
 
+>Note: The Zetta API conforms to the [Siren hypermedia specification](https://github.com/kevinswiber/siren). You can read about Siren on the GitHub repository. 
+
+**Key point:** The Zetta API is a built-in, out-of-the-box feature of Zetta. It automatically generates APIs for devices that you add. These APIs can be deployed in the Cloud allowing any authorized user to interact with the devices from anywhere in the world.
+
 ## Follow the /servers link
 
-If you follow the `/servers` link (in the links part of the JSON), it returns the API for the "Hello World" server. That is, it's the API for whatever entities and actions are attached to the named server. This is the link an app developer would follow to discover what this instance of Zetta can do. Try hitting this link:
+If you follow the `/servers` link (in the links part of the JSON response), it returns the API for the "Hello World" server itself. That is, it's the API for whatever entities and actions are attached to the named server. This is the link an app developer would follow to discover what this instance of Zetta can do. Try hitting this link:
 
 
 `http://localhost:1337/servers/Hello%20Zetta`
 
 
-At this time, no devices are attached to the server; therefore, the entities array is empty. Note, for now, that the API has a query-devices action. In the next part of the tutorial, we'll see what happen when we add a device driver to the server and then query for it. 
+At this time, no devices are attached to the server; therefore, the `entities` array is empty. Note, for now, that the API has a `query-devices` action. In the ["Add a Mock Device"](./Mock-Device) tutorial, we'll see how to add a device driver to the server and query for it.
 
 ```json
 {

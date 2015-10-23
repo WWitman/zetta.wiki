@@ -1,28 +1,34 @@
 ## Introduction
 
-In this topic we build upon the Quick Start project by adding a mock device driver to the Zetta hub. 
+In this topic we build upon the Quick Start project by adding a mock device driver to the Zetta hub. The mock driver models a simple state machine, designed to turn a mock LED on and off. 
 
-The mock driver models a simple state machine, designed to turn a mock LED on and off. To keep things simple, we've written this sample device driver for you and made it available to download. We'll install this driver and add it to the Zetta server code.
+![LED State Machine](http://www.zettajs.org/images/projects/security_system/state_machine.png)
+
+To keep things simple, we've written this sample device driver for you and made it available to download. In this tutorial, we'll install this sample driver and add it to the Zetta server code.
+
+## Prerequisite
+
+This tutorial assumes you have completed the [Quick Start](./Quick-Start) tutorial and have the "Hello Zetta" project working. 
 
 ## Install the mock device driver
 
 1. If the Zetta server is still running, hit `Ctrl-c` to stop it.
 
-2. In the `hello-link` directory, install the mock driver using npm:
+2. In the `hello-zetta` directory, install the mock driver using NPM:
 
     `npm install zetta-led-mock-driver --save`
 
-    Note: By convention, link device driver names follow the pattern zetta-[device name]-[platform name]-driver. In this example, we're controlling an LED device on a "mock" platform. For example, a driver that controls an LED from an Intel Edison Board might be called zetta-led-edison-driver
+    Note: By convention, Zetta device driver names follow the pattern `zetta-[device name]-[platform name]-driver`. In this example, we're controlling an LED device on a "mock" platform. For example, a driver that controls an LED from an Intel Edison Board might be called `zetta-led-edison-driver`.
 
-3. Open `server.js` in a text editor.
+3. Open `index.js` in a text editor.
 
 4. Add this require statement to line 2: 
 
-    `var LED = require('zetta-led-mock-driver');``
+    `var LED = require('zetta-led-mock-driver');`
 
 5. Add this `use` statement to line 6:
 
-    `.use LED`
+    `.use(LED)`
 
 6. Be sure the code looks like this, then save the file:
 
@@ -41,21 +47,21 @@ The mock driver models a simple state machine, designed to turn a mock LED on an
 
 ## Test the server
 
-Now we've configured the server to "use" the mock LED driver. Before we look at the driver, let's test it.
+Now we've configured the server to use the mock LED driver. Before we look at the driver, let's test it.
 
 1. Start the server:
 
-    `node server.js`
+    `node index.js`
 
 2. Notice the terminal output has some new information that we didn't see before -- the LED device we added to the hub was discovered by something called a "scout". We'll discuss scouts in detail in another topic.
 
   ```
-  Aug-26-2015 12:54:09 [scout] Device (led) e6f5b480-e96e-4fdc-8718-91aeb0234c99 was discovered
-  Aug-26-2015 12:54:09 [server] Server (Hello Zetta) Hello Zetta listening on http://127.0.0.1:1337
-  Zetta is running at http://127.0.0.1:1337 
+    Oct-23-2015 10:02:24 [scout] Device (led) f826f6e0-ebb8-430a-9e1e-6efddebc42fc was discovered
+    Oct-23-2015 10:02:24 [server] Server (Hello Zetta) Hello Zetta listening on http://127.0.0.1:1337
+    Zetta is running at http://127.0.0.1:1337 
   ```
 
-Device discovery is an important Zetta feature. When Zetta discovers a device, the device information is automatically added to the API, and a client app developer can then consume the API. In this case, you could write an app for turning an LED on and off. Let's see how that works.
+Device discovery is an important Zetta concept. When Zetta discovers a device, the device information is automatically added to the API. In this case, you could write a very simple app that turns the LED on and off using this API. Let's see how that works.
 
 ## Hit the API
 
@@ -65,9 +71,9 @@ Device discovery is an important Zetta feature. When Zetta discovers a device, t
 
 2. Then, in the response, locate the `/servers/Hello%20Zetta` URL and call it:
 
-    `http://localhost:1337/servers/Hello%20Zetta`
+    `curl http://localhost:1337/servers/Hello%20Zetta`
 
-3. Notice that this time the entities element lists a device. This is the LED device driver we added to the server. This driver is written in Node.js, where the current and possible state properties are defined. In the case of the LED, those properties are on and off. The current state (reflected in the properties attribute) is off.
+3. Notice that this time the entities element lists a device. This is the LED device driver we added to the server. The driver defines the current and possible state properties for the device. In the case of the LED, those properties are on and off. The current state (reflected in the `properties` attribute of the JSON response) is `off`.
 
 ```json
 {
@@ -162,7 +168,7 @@ Now, let's follow the URL to the device itself. It looks something like this:
 http://127.0.0.1:1337/servers/Hello%20Zetta/devices/a3bbdd2d-67fe-4fad-97b2-3851f18aae7e
 ```
 
-Here we can discover what actions the actual device is capable of performing. This device has an action that lets you change its state. Because the current state is off, the available action is turn-on.
+Here we can discover what actions the actual device is capable of performing. This device has an "transition" action that lets you change its state. Because the current state, as we saw previously, is `off`, the available action is `turn-on`.
 
 ```json
 {
@@ -237,7 +243,7 @@ Here we can discover what actions the actual device is capable of performing. Th
 
 ## Change the device state
 
-The device API contains all of the information a developer needs to develop a mobile or web-based client app to interact with this device. To "turn the light on", you can form a POST request to execute the turn-on action. The previous response includes exactly what you need to know to make this call:
+You might have noticed the transition action includes an `href` link. The link is an HTTP POST command that you can use to change the LED's state. To "turn the light on", you simply form the correct POST request. 
 
 ```json
 "actions": [
@@ -259,11 +265,15 @@ The device API contains all of the information a developer needs to develop a mo
     ]
 ```
 
-Here's the cURL:
+The POST request to turn on the light looks something like this (you'll need to use the link provided in your own response, which has the correct device ID):
 
 `curl -i -X POST http://127.0.0.1:1337/servers/Hello%20Zetta/devices/e6f5b480-e96e-4fdc-8718-91aeb0234c99 -d ‘action=turn-on’`
 
-In the response, you can see that the state has been changed from off to on. Furthermore, the available action is now "turn-off".
+>Tip: To produce nicely formatted JSON from cURL, you can pipe the cURL response to this Python command to pretty-format the response: python -m json.tool. For example:
+
+`curl -i -X POST http://127.0.0.1:1337/servers/Hello%20Zetta/devices/e6f5b480-e96e-4fdc-8718-91aeb0234c99 -d ‘action=turn-on | python -m json.tool’`
+
+In the response, you can see that the state has been changed from `off` to `on`. Furthermore, the available action is changed to `turn-off`. To turn the light off again, follow the same pattern by POSTing to the transition URL.
 
 ```json
 {
@@ -338,13 +348,13 @@ In the response, you can see that the state has been changed from off to on. Fur
 
 ## Summary
 
-In this topic, we added a pre-written device driver to a server, and then we traced the links provided in the server's JSON response to perform an action on the device. We saw that the device is essentially a state machine that's either on or off, and that you can form URLs to switch the state back and forth.
+In this topic, we added a sample "mock" device driver to a server, and then we traced the links provided in the server's JSON response to transition the state of the device. 
 
 The cool thing about Zetta APIs is that each response contains everything an app developer needs to navigate the API, discover its actions, and execute them. 
 
-Another thing to remember is that this pattern is central to Zetta development. You write the device driver for whatever device you want to connect to the internet through Zetta, and Zetta provides a fully functional REST API for that device!
+Another thing to remember is that this pattern is central to Zetta development. You write the device driver for whatever device you want to access over HTTP, and Zetta provides a fully functional REST API for that device!
 
-In the next part of the tutorial, we'll take a look at the code for the LED device driver. 
+In the next part of the tutorial, we'll take a close look at the LED driver code. 
 
 
 
