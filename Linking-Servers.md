@@ -124,13 +124,13 @@ In the rest of this example, we'll use Links to control the Mock LED project fro
 
    ![Zetta Browser with LED](http://www.zettajs.org/images/projects/hello_world/browser_led_off.png)
 
-8. Notice that the browser shows the state transition very nicely. And, if you look at your local server stdout, you'll see output indicating each state change:
+8. Notice that the browser shows the state transition very nicely. And, if you look at your local server's stdout, you'll see output indicating each state change:
 
     ```
     Oct-23-2015 15:49:36 [device] led transition turn-on
     Oct-23-2015 15:49:42 [device] led transition turn-off
     ```
 
-Congratulations! You can now controll the mock LED running on your local machine from anywhere in the world!
+Congratulations! You can now control the mock LED running on your local machine from anywhere in the world!
 
 
