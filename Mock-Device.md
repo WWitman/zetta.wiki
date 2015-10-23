@@ -1,6 +1,6 @@
 ## Introduction
 
-In this tutorial we build upon the Quick Start project by adding a mock device driver to the Zetta hub. The mock driver models a simple state machine, designed to turn a mock LED on and off, as the following state machine notation shows:
+In this tutorial we build upon the [Quick Start](./Quick-Start) project by adding a mock device driver to the Zetta hub. The mock driver models a simple state machine, designed to turn a mock LED on and off, as the following state machine notation shows:
 
 ![LED State Machine](http://www.zettajs.org/images/projects/security_system/state_machine.png)
 
