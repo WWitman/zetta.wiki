@@ -1,11 +1,11 @@
 
 ## Introduction
 
-This topic shows you how to interact with Zetta APIs using the Zetta Browser Client. In addition to controlling device transitions, the client app provides a wealth of information about your Zetta instance. This is an excellent tool for developement and debugging. 
+This topic shows you how to interact with Zetta APIs using the Zetta Browser Client. In addition to controlling device transitions, the client app provides a wealth of information about your Zetta instance. This is an excellent tool for development and debugging. 
 
 ## Prerequisite
 
-We assume you have completed the [Mock device tutorial](./Mock-Device) and can run that project successfully. 
+You can point the browser client to any running instance of a Zetta server. However, in this topic, we assume you have completed the [Mock device tutorial](./Mock-Device) and can run that project successfully. 
 
 ## Using the browser client
 
@@ -24,7 +24,7 @@ We assume you have completed the [Mock device tutorial](./Mock-Device) and can r
 2. Ensure the LED is listed, as shown in this screenshot:
 
    ![Zetta Browser with LED](http://www.zettajs.org/images/projects/hello_world/browser_led_off.png)
-   
+
 
 4. Click the `turn-on` button and ensure the LED state changed from `off` to `on`.
 
