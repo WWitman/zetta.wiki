@@ -2,6 +2,7 @@
 ![Zetta logo](http://www.zettajs.org/images/logos/zetta-logo.png)
 
 Welcome to the exciting world of Zetta, an open source platform for the Internet of Things!
+This wiki is the main doc site for Zetta.
 
 ## Wiki contents
 
