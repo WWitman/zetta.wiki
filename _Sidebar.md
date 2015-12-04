@@ -5,6 +5,8 @@
 
 [Wiki home](Home)
 
+This Wiki is the main doc site for Zetta.
+
 ### About Zetta
 
 * [Overview](Overview)
