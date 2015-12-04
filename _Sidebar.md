@@ -3,9 +3,9 @@
 | Need help? Visit the [Zetta Discuss List](https://groups.google.com/forum/#!forum/zetta-discuss) ! |
   :-----------------------------------------------------------------------------------:
 
-[Wiki home](Home)
-
 This Wiki is the main doc site for Zetta.
+
+[Wiki home](Home)
 
 ### About Zetta
 
